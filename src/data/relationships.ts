@@ -8,7 +8,7 @@ import {
   doc,
   serverTimestamp,
 } from "firebase/firestore";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { db } from "../firebase";
 import type { Relationship, RelationshipType } from "../types";
 import {
@@ -20,19 +20,20 @@ import {
 import { logEvent } from "./audit.io";
 
 const COL = "relationships";
+const EMPTY_RELATIONSHIPS: Relationship[] = [];
 
 export function useRelationships(treeId: string | undefined) {
-  const [relationships, setRelationships] = useState<Relationship[]>([]);
-  const [loading, setLoading] = useState(true);
+  const q = useMemo(
+    () => treeId ? query(collection(db, COL), where("treeId", "==", treeId)) : null,
+    [treeId],
+  );
+  const [snapshot, setSnapshot] = useState<{
+    q: typeof q;
+    relationships: Relationship[];
+  }>();
 
   useEffect(() => {
-    if (!treeId) {
-      setRelationships([]);
-      setLoading(false);
-      return;
-    }
-    setLoading(true);
-    const q = query(collection(db, COL), where("treeId", "==", treeId));
+    if (!q) return;
     const unsub = onSnapshot(
       q,
       (snap) => {
@@ -40,18 +41,23 @@ export function useRelationships(treeId: string | undefined) {
           id: d.id,
           ...(d.data() as Omit<Relationship, "id">),
         }));
-        setRelationships(filterActive(docs));
-        setLoading(false);
+        setSnapshot({ q, relationships: filterActive(docs) });
       },
       (err) => {
         console.error("[relationships] subscription error", err);
-        setLoading(false);
+        setSnapshot((prev) =>
+          prev?.q === q ? prev : { q, relationships: EMPTY_RELATIONSHIPS },
+        );
       },
     );
     return () => unsub();
-  }, [treeId]);
+  }, [q]);
 
-  return { relationships, loading };
+  const current = snapshot?.q === q ? snapshot : undefined;
+  return {
+    relationships: current?.relationships ?? EMPTY_RELATIONSHIPS,
+    loading: !!q && !current,
+  };
 }
 
 export async function createRelationship(

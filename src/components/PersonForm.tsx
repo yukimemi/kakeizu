@@ -1,5 +1,5 @@
-import { useEffect, useRef, useState } from "react";
-import { useFieldArray, useForm } from "react-hook-form";
+import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useFieldArray, useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import type { Person } from "../types";
@@ -11,7 +11,8 @@ import {
   normalizePostalCode,
 } from "../lib/postalCode";
 import { computeAge } from "../lib/age";
-import { SOCIAL_SERVICES, SocialIcon, buildSocialUrl } from "../lib/socials";
+import { SOCIAL_SERVICES, buildSocialUrl } from "../lib/socials";
+import { SocialIcon } from "./SocialIcon";
 
 type PhotoTransform = { x: number; y: number; scale: number };
 const DEFAULT_TRANSFORM: PhotoTransform = { x: 0, y: 0, scale: 1 };
@@ -115,11 +116,14 @@ export function PersonForm({
     control,
     setValue,
     getValues,
-    watch,
     formState: { errors, isSubmitting },
   } = useForm<FormValues>({
     resolver: zodResolver(schema),
     defaultValues: buildDefaultValues(initial),
+  });
+  const [postalRaw, birthDate, deathDate, socials] = useWatch({
+    control,
+    name: ["postalCode", "birthDate", "deathDate", "socials"],
   });
 
   const phonesArr = useFieldArray({ control, name: "phones" });
@@ -197,7 +201,6 @@ export function PersonForm({
   };
 
   // Keep the postal-code input always normalised+formatted (1234567 → 123-4567).
-  const postalRaw = watch("postalCode");
   useEffect(() => {
     const formatted = formatPostalCode(postalRaw ?? "");
     if (formatted !== postalRaw) {
@@ -205,7 +208,7 @@ export function PersonForm({
     }
   }, [postalRaw, setValue]);
 
-  const submit = handleSubmit(
+  const submit = (event: FormEvent<HTMLFormElement>) => handleSubmit(
     async (v) => {
       setSaveError(null);
       let succeeded = false;
@@ -263,7 +266,7 @@ export function PersonForm({
     (errs) => {
       console.warn("validation failed", errs);
     },
-  );
+  )(event);
 
   return (
     <form
@@ -382,11 +385,8 @@ export function PersonForm({
           <Field label="没年月日">
             <input type="date" {...register("deathDate")} className="input" />
           </Field>
-          <Field label={watch("deathDate") ? "享年" : "年齢"}>
-            <AgeReadout
-              birthDate={watch("birthDate")}
-              deathDate={watch("deathDate")}
-            />
+          <Field label={deathDate ? "享年" : "年齢"}>
+            <AgeReadout birthDate={birthDate} deathDate={deathDate} />
           </Field>
         </Row>
 
@@ -498,7 +498,7 @@ export function PersonForm({
         <SectionLabel>SNS</SectionLabel>
         <div className="flex flex-col gap-1.5">
           {SOCIAL_SERVICES.map((def) => {
-            const handle = watch(`socials.${def.id}` as const);
+            const handle = socials?.[def.id];
             const url = handle ? buildSocialUrl(def.id, handle) : null;
             return (
               <div

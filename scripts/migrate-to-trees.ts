@@ -62,26 +62,6 @@ function wrap(v: unknown): FsValue {
   throw new Error(`Cannot wrap ${typeof v}`);
 }
 
-async function fsRequest(
-  method: string,
-  path: string,
-  body: unknown,
-  t: string,
-): Promise<unknown> {
-  const url = `https://firestore.googleapis.com/v1/${path}`;
-  const res = await fetch(url, {
-    method,
-    headers: {
-      Authorization: `Bearer ${t}`,
-      "X-Goog-User-Project": PROJECT_ID,
-      "Content-Type": "application/json",
-    },
-    body: body ? JSON.stringify(body) : undefined,
-  });
-  if (!res.ok) throw new Error(`${method} ${path}: ${res.status} ${await res.text()}`);
-  return res.json();
-}
-
 async function listAll<T extends Record<string, unknown>>(
   collection: string,
   t: string,
