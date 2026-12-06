@@ -1,6 +1,4 @@
 import {
-  createContext,
-  useContext,
   useEffect,
   useMemo,
   useState,
@@ -17,15 +15,7 @@ import {
 import { auth, googleProvider } from "../firebase";
 import { syncUserDoc } from "../data/users";
 import { claimEmailInvites } from "../data/invites";
-
-type AuthCtx = {
-  user: User | null;
-  loading: boolean;
-  signIn: () => Promise<void>;
-  logout: () => Promise<void>;
-};
-
-const Ctx = createContext<AuthCtx | null>(null);
+import { AuthContext, type AuthCtx } from "./AuthContext";
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
@@ -103,11 +93,5 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     [user, loading],
   );
 
-  return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
-}
-
-export function useAuth() {
-  const ctx = useContext(Ctx);
-  if (!ctx) throw new Error("useAuth must be used inside AuthProvider");
-  return ctx;
+  return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }

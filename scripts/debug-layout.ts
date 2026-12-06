@@ -97,26 +97,12 @@ async function main() {
 
   const result = computeAutoLayout(myPersons, myRels);
 
-  // Index persons by name for friendly lookup.
-  const byName = new Map<string, Person>();
-  for (const p of myPersons) {
-    byName.set(`${p.lastName} ${p.firstName}`, p);
-  }
-
-  const center = (id: string) => {
-    const r = result[id];
-    return r ? r.x + NODE_WIDTH / 2 : null;
-  };
-
   const coupleCenter = (id1: string, id2: string) => {
     const a = result[id1];
     const b = result[id2];
     if (!a || !b) return null;
     return (Math.min(a.x, b.x) + Math.max(a.x, b.x) + NODE_WIDTH) / 2;
   };
-
-  const find = (lastName: string, firstName: string) =>
-    myPersons.find((p) => p.lastName === lastName && p.firstName === firstName);
 
   // Print all couples and their children alignment.
   const spouses = new Map<string, string>();
@@ -126,7 +112,6 @@ async function main() {
     spouses.set(r.to, r.from);
   }
 
-  const childrenOfPair = new Map<string, string[]>();
   const parentsOf = new Map<string, Set<string>>();
   for (const r of myRels) {
     if (r.type !== "parent") continue;

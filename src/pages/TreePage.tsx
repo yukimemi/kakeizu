@@ -57,16 +57,45 @@ function TreePageInner() {
   const { user } = useAuth();
   const uid = user!.uid;
   const { trees, loading: treesLoading } = useTrees(uid);
-  const [currentTreeId, setCurrentTreeIdRaw] = useState<string | null>(null);
-  const setCurrentTreeId = (id: string | null) => {
-    setCurrentTreeIdRaw(id);
+  const [preferredTreeId, setCurrentTreeId] = useState<string | null>(() => {
     try {
-      if (id) localStorage.setItem(lastTreeKey(uid), id);
+      return localStorage.getItem(lastTreeKey(uid));
+    } catch {
+      return null;
+    }
+  });
+  const [previousTrees, setPreviousTrees] = useState<typeof trees | null>(null);
+  if (!treesLoading && previousTrees !== trees) {
+    setPreviousTrees(trees);
+    if (!trees.some((t) => t.id === preferredTreeId)) {
+      // Pick the oldest owned tree, then fall back to the first available tree.
+      const ts = (v: unknown): number => {
+        if (
+          v &&
+          typeof v === "object" &&
+          "toMillis" in v &&
+          typeof v.toMillis === "function"
+        ) {
+          return v.toMillis();
+        }
+        return 0;
+      };
+      const owned = trees
+        .filter((t) => t.memberRoles?.[uid] === "owner")
+        .sort((a, b) => ts(a.createdAt) - ts(b.createdAt));
+      setCurrentTreeId(owned[0]?.id ?? trees[0]?.id ?? null);
+    }
+  }
+  const currentTreeId = treesLoading ? null : preferredTreeId;
+  useEffect(() => {
+    if (treesLoading) return;
+    try {
+      if (currentTreeId) localStorage.setItem(lastTreeKey(uid), currentTreeId);
       else localStorage.removeItem(lastTreeKey(uid));
     } catch {
       // ignore — localStorage may be disabled
     }
-  };
+  }, [uid, currentTreeId, treesLoading]);
   const [showSettings, setShowSettings] = useState(false);
   const [showImport, setShowImport] = useState(false);
   const [showHistory, setShowHistory] = useState(false);
@@ -77,7 +106,6 @@ function TreePageInner() {
   const [exportError, setExportError] = useState<string | null>(null);
   const flowWrapperRef = useRef<HTMLDivElement>(null);
 
-  const [selfPersonId, setSelfPersonIdState] = useState<string | null>(null);
   // Lazy init from localStorage so we don't add a setState-in-effect call.
   // uid is stable for the auth session, so re-reading on uid change is unneeded.
   const [showAge, setShowAgeState] = useState<boolean>(() => getShowAge(uid));
@@ -98,49 +126,18 @@ function TreePageInner() {
 
   const [autoCreateError, setAutoCreateError] = useState<string | null>(null);
   const autoCreateAttempted = useRef(false);
-  // Auto-create a default tree if user has none, and auto-select first tree.
+  // Auto-create a default tree if the user has none.
   useEffect(() => {
     if (treesLoading) return;
     if (trees.length > 0) {
       // Reset the auto-create guard so that if the user later deletes their
       // last tree, a new default is recreated rather than leaving them stuck.
       autoCreateAttempted.current = false;
-      if (!currentTreeId || !trees.some((t) => t.id === currentTreeId)) {
-        // Pick order: localStorage memory > own oldest > trees[0]
-        let pick: string | null = null;
-        try {
-          const stored = localStorage.getItem(lastTreeKey(uid));
-          if (stored && trees.some((t) => t.id === stored)) pick = stored;
-        } catch {
-          // ignore
-        }
-        if (!pick) {
-          // toMillis safely; fall back to 0 for missing/local-only writes
-          const ts = (v: unknown): number => {
-            if (
-              v &&
-              typeof v === "object" &&
-              "toMillis" in (v as object) &&
-              typeof (v as { toMillis: () => number }).toMillis === "function"
-            ) {
-              return (v as { toMillis: () => number }).toMillis();
-            }
-            return 0;
-          };
-          const owned = trees
-            .filter((t) => t.memberRoles?.[uid] === "owner")
-            .sort((a, b) => ts(a.createdAt) - ts(b.createdAt));
-          if (owned.length > 0) pick = owned[0].id;
-          else pick = trees[0].id;
-        }
-        setCurrentTreeId(pick);
-      }
       return;
     }
     // trees.length === 0
     if (autoCreateAttempted.current) return;
     autoCreateAttempted.current = true;
-    setCurrentTreeId(null);
     createTree(uid, "わたしの家系図", {
       email: user!.email,
       displayName: user!.displayName,
@@ -149,19 +146,27 @@ function TreePageInner() {
       setAutoCreateError(e instanceof Error ? e.message : String(e));
       autoCreateAttempted.current = false;
     });
-  }, [trees, treesLoading, currentTreeId, uid]);
+  }, [trees.length, treesLoading, uid, user]);
 
   const treeId = currentTreeId ?? undefined;
   const { persons } = usePersons(treeId);
   const { relationships } = useRelationships(treeId);
   const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [previousTreeId, setPreviousTreeId] = useState(currentTreeId);
+  const [selfPersonId, setSelfPersonIdState] = useState<string | null>(
+    () => treeId ? getSelfPersonId(uid, treeId) : null,
+  );
+  if (previousTreeId !== currentTreeId) {
+    setPreviousTreeId(currentTreeId);
+    setSelectedId(null);
+    setSelfPersonIdState(treeId ? getSelfPersonId(uid, treeId) : null);
+  }
   const rf = useReactFlow();
   const didFitRef = useRef(false);
 
   // Reset fit when switching trees so the next non-empty load re-centers.
   useEffect(() => {
     didFitRef.current = false;
-    setSelectedId(null);
   }, [currentTreeId]);
 
   const currentTree = trees.find((t) => t.id === currentTreeId) ?? null;
@@ -194,44 +199,41 @@ function TreePageInner() {
       didFitRef.current = true;
     }, 50);
     return () => clearTimeout(t);
-  }, [persons.length, rf]);
+  }, [persons.length, rf, currentTreeId]);
 
   const autoPositions = useMemo(
     () => computeAutoLayout(persons, relationships),
     [persons, relationships],
   );
 
-  // React Flow needs a managed nodes state (so dimension/select changes flow
-  // through applyNodeChanges into the internal store). We sync from Firestore
-  // (persons) → local nodes whenever persons or computed positions change,
-  // preserving any internal fields React Flow has set (e.g., measured).
-  const [nodes, setNodes] = useState<Node[]>([]);
-  useEffect(() => {
-    setNodes((prev) => {
-      const prevById = new Map(prev.map((n) => [n.id, n]));
-      return persons.map((p) => {
-        const existing = prevById.get(p.id);
-        const pos = autoPositions[p.id] ?? { x: 0, y: 0 };
-        const kinship = selfPersonId
-          ? selfPersonId === p.id
-            ? "あなた"
-            : findKinship(selfPersonId, p.id, persons, relationships)
-          : null;
-        return {
-          ...(existing ?? {}),
-          id: p.id,
-          type: "person",
-          position: pos,
-          data: { person: p, kinship, showAge },
-          draggable: false,
-          selected: p.id === selectedId,
-          width: NODE_WIDTH,
-          height: NODE_HEIGHT,
-          style: { width: NODE_WIDTH, height: NODE_HEIGHT },
-        };
-      });
-    });
-  }, [persons, autoPositions, selectedId, selfPersonId, relationships, showAge]);
+  // Combine Firestore/layout data with React Flow's managed dimensions and
+  // selection. Reconcile when the base nodes change, before the next commit.
+  const baseNodes = useMemo<Node[]>(() => persons.map((p) => {
+    const pos = autoPositions[p.id] ?? { x: 0, y: 0 };
+    const kinship = selfPersonId
+      ? selfPersonId === p.id
+        ? "あなた"
+        : findKinship(selfPersonId, p.id, persons, relationships)
+      : null;
+    return {
+      id: p.id,
+      type: "person",
+      position: pos,
+      data: { person: p, kinship, showAge },
+      draggable: false,
+      selected: p.id === selectedId,
+      width: NODE_WIDTH,
+      height: NODE_HEIGHT,
+      style: { width: NODE_WIDTH, height: NODE_HEIGHT },
+    };
+  }), [persons, autoPositions, selectedId, selfPersonId, relationships, showAge]);
+  const [nodes, setNodes] = useState(baseNodes);
+  const [previousBaseNodes, setPreviousBaseNodes] = useState(baseNodes);
+  if (previousBaseNodes !== baseNodes) {
+    setPreviousBaseNodes(baseNodes);
+    const prevById = new Map(nodes.map((n) => [n.id, n]));
+    setNodes(baseNodes.map((n) => ({ ...prevById.get(n.id), ...n })));
+  }
 
   // Build couple lookup and synthetic couple connector nodes.
   const { couples, coupleOfPerson } = useMemo(() => {
@@ -516,14 +518,6 @@ function TreePageInner() {
   }, []);
 
   const onPaneClick = useCallback(() => setSelectedId(null), []);
-
-  useEffect(() => {
-    if (!treeId) {
-      setSelfPersonIdState(null);
-      return;
-    }
-    setSelfPersonIdState(getSelfPersonId(uid, treeId));
-  }, [uid, treeId]);
 
   const updateSelf = useCallback(
     (personId: string | null) => {

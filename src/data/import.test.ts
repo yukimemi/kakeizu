@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { diffPersons } from "./import";
+import { diffPersons } from "./personDiff";
 import type { Person } from "../types";
 
 const base = (overrides: Partial<Person> = {}): Person => ({
