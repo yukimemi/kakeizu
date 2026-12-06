@@ -10,7 +10,7 @@ import {
   serverTimestamp,
   writeBatch,
 } from "firebase/firestore";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { db } from "../firebase";
 import type { Person, Relationship } from "../types";
 import {
@@ -24,19 +24,17 @@ import {
 import { logEvent } from "./audit.io";
 
 const COL = "persons";
+const EMPTY_PERSONS: Person[] = [];
 
 export function usePersons(treeId: string | undefined) {
-  const [persons, setPersons] = useState<Person[]>([]);
-  const [loading, setLoading] = useState(true);
+  const q = useMemo(
+    () => treeId ? query(collection(db, COL), where("treeId", "==", treeId)) : null,
+    [treeId],
+  );
+  const [snapshot, setSnapshot] = useState<{ q: typeof q; persons: Person[] }>();
 
   useEffect(() => {
-    if (!treeId) {
-      setPersons([]);
-      setLoading(false);
-      return;
-    }
-    setLoading(true);
-    const q = query(collection(db, COL), where("treeId", "==", treeId));
+    if (!q) return;
     const unsub = onSnapshot(
       q,
       (snap) => {
@@ -45,18 +43,21 @@ export function usePersons(treeId: string | undefined) {
           ...(d.data() as Omit<Person, "id">),
         }));
         // Hide soft-deleted persons; revert via the audit history dialog.
-        setPersons(filterActive(docs));
-        setLoading(false);
+        setSnapshot({ q, persons: filterActive(docs) });
       },
       (err) => {
         console.error("[persons] subscription error", err);
-        setLoading(false);
+        setSnapshot((prev) => prev?.q === q ? prev : { q, persons: EMPTY_PERSONS });
       },
     );
     return () => unsub();
-  }, [treeId]);
+  }, [q]);
 
-  return { persons, loading };
+  const current = snapshot?.q === q ? snapshot : undefined;
+  return {
+    persons: current?.persons ?? EMPTY_PERSONS,
+    loading: !!q && !current,
+  };
 }
 
 function clean<T extends Record<string, unknown>>(o: T): T {

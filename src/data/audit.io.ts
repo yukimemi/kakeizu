@@ -14,7 +14,7 @@ import {
   writeBatch,
   type FieldValue,
 } from "firebase/firestore";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { db } from "../firebase";
 import type { AuditEvent, AuditEventInput } from "../types";
 import {
@@ -24,6 +24,7 @@ import {
 } from "./audit";
 
 const EVENTS_COL = "auditEvents";
+const EMPTY_EVENTS: AuditEvent[] = [];
 
 async function writeEvent(input: AuditEventInput): Promise<string> {
   const payload: Record<string, unknown> = { ...input, ts: serverTimestamp() };
@@ -36,19 +37,25 @@ export async function logEvent(input: AuditEventInput): Promise<string> {
 }
 
 export function useAuditEvents(treeId: string | undefined, limitN = 300) {
-  const [events, setEvents] = useState<AuditEvent[]>([]);
-  const [loading, setLoading] = useState(true);
+  const subscription = useMemo(
+    () =>
+      treeId
+        ? {
+            q: query(collection(db, EVENTS_COL), where("treeId", "==", treeId)),
+            limitN,
+          }
+        : null,
+    [treeId, limitN],
+  );
+  const [snapshot, setSnapshot] = useState<{
+    subscription: typeof subscription;
+    events: AuditEvent[];
+  }>();
 
   useEffect(() => {
-    if (!treeId) {
-      setEvents([]);
-      setLoading(false);
-      return;
-    }
-    setLoading(true);
-    const q = query(collection(db, EVENTS_COL), where("treeId", "==", treeId));
+    if (!subscription) return;
     const unsub = onSnapshot(
-      q,
+      subscription.q,
       (snap) => {
         const docs: AuditEvent[] = snap.docs.map((d) => {
           const data = d.data() as Omit<AuditEvent, "id" | "ts"> & {
@@ -64,18 +71,28 @@ export function useAuditEvents(treeId: string | undefined, limitN = 300) {
           return { ...(data as Omit<AuditEvent, "id">), id: d.id, ts };
         });
         docs.sort((a, b) => b.ts - a.ts);
-        setEvents(docs.slice(0, limitN));
-        setLoading(false);
+        setSnapshot({
+          subscription,
+          events: docs.slice(0, subscription.limitN),
+        });
       },
       (err) => {
         console.error("[audit] subscription error", err);
-        setLoading(false);
+        setSnapshot((prev) =>
+          prev?.subscription === subscription
+            ? prev
+            : { subscription, events: EMPTY_EVENTS },
+        );
       },
     );
     return () => unsub();
-  }, [treeId, limitN]);
+  }, [subscription]);
 
-  return { events, loading };
+  const current = snapshot?.subscription === subscription ? snapshot : undefined;
+  return {
+    events: current?.events ?? EMPTY_EVENTS,
+    loading: !!subscription && !current,
+  };
 }
 
 const cleared = (): { deletedAt: FieldValue; deletedBy: FieldValue } => ({

@@ -42,22 +42,30 @@ export function PersonDetailPanel({
       ? findKinship(selfPersonId, person.id, allPersons, relationships)
       : null;
   const [tab, setTab] = useState<"info" | "relations">("info");
-  const [saveStatus, setSaveStatus] = useState<
-    { ok: true; at: number } | { ok: false; error: string } | null
-  >(null);
+  const [save, setSave] = useState<{
+    personId: string;
+    status: { ok: true; at: number } | { ok: false; error: string } | null;
+  }>({ personId: person.id, status: null });
+
+  // Reset only the save chip when another person is opened, keeping the
+  // selected tab and the rest of the panel intact.
+  if (save.personId !== person.id) {
+    setSave({ personId: person.id, status: null });
+  }
+  const saveStatus = save.personId === person.id ? save.status : null;
 
   // Auto-clear the success chip after a couple of seconds; errors stick
   // around so the user can read them.
   useEffect(() => {
     if (!saveStatus || !saveStatus.ok) return;
-    const t = setTimeout(() => setSaveStatus(null), 2500);
+    const t = setTimeout(() => {
+      setSave((prev) => prev.status === saveStatus
+        ? { ...prev, status: null }
+        : prev,
+      );
+    }, 2500);
     return () => clearTimeout(t);
   }, [saveStatus]);
-
-  // Different person opened → reset any lingering save chip.
-  useEffect(() => {
-    setSaveStatus(null);
-  }, [person.id]);
 
   const parents = relationships
     .filter((r) => r.type === "parent" && r.to === person.id)
@@ -182,7 +190,9 @@ export function PersonDetailPanel({
             readOnly={!canEdit}
             formId={`person-form-${person.id}`}
             hideSubmitButton
-            onSaveResult={(r) => setSaveStatus(r)}
+            onSaveResult={(r) => setSave((prev) =>
+              prev.personId === person.id ? { ...prev, status: r } : prev,
+            )}
             onSubmit={async (values) => {
               await updatePerson(person.id, values, {
                 actor,

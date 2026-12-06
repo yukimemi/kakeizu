@@ -14,7 +14,7 @@ import {
   deleteField,
   getDocs,
 } from "firebase/firestore";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { db } from "../firebase";
 import type { Tree, TreeRole } from "../types";
 import {
@@ -24,18 +24,18 @@ import {
 } from "./invites";
 
 const COL = "trees";
+const EMPTY_TREES: Tree[] = [];
 
 export function useTrees(uid: string | undefined) {
-  const [trees, setTrees] = useState<Tree[]>([]);
-  const [loading, setLoading] = useState(true);
+  const q = useMemo(
+    () =>
+      uid ? query(collection(db, COL), where("memberIds", "array-contains", uid)) : null,
+    [uid],
+  );
+  const [snapshot, setSnapshot] = useState<{ q: typeof q; trees: Tree[] }>();
 
   useEffect(() => {
-    if (!uid) return;
-    setLoading(true);
-    const q = query(
-      collection(db, COL),
-      where("memberIds", "array-contains", uid),
-    );
+    if (!q) return;
     const unsub = onSnapshot(
       q,
       (snap) => {
@@ -47,18 +47,21 @@ export function useTrees(uid: string | undefined) {
         const docs = snap.docs.map(
           (d) => ({ id: d.id, ...(d.data() as Omit<Tree, "id">) }) as Tree,
         );
-        setTrees(docs);
-        setLoading(false);
+        setSnapshot({ q, trees: docs });
       },
       (err) => {
         console.error("[trees] subscription error", err);
-        setLoading(false);
+        setSnapshot((prev) => prev?.q === q ? prev : { q, trees: EMPTY_TREES });
       },
     );
     return () => unsub();
-  }, [uid]);
+  }, [q]);
 
-  return { trees, loading };
+  const current = snapshot?.q === q ? snapshot : undefined;
+  return {
+    trees: current?.trees ?? EMPTY_TREES,
+    loading: !!q && !current,
+  };
 }
 
 export async function createTree(
