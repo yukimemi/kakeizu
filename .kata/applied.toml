@@ -1,14 +1,14 @@
 preset = "C:/Users/yukimemi/src/github.com/yukimemi/pj-presets/web-react-firebase.toml"
-applied_at = "2026-10-26T03:35:56.279100194Z"
+applied_at = "2026-12-06T12:06:00.081241948Z"
 
 [[templates]]
 source = "github.com/yukimemi/pj-base"
-rev = "e6da08d35873812eae82841e5c7cf82c8d4d0185"
+rev = "2bfeb32ed9befa8f3c410ed29a3954ee286d19e8"
 version = "0.18.0"
 
 [[templates]]
 source = "github.com/yukimemi/pj-pnpm"
-rev = "b271858006905dd1124b3edcbc6db1d0cdf7af12"
+rev = "ea441194f5af20266c9b07664d40b8517fb05138"
 version = "0.3.0"
 
 [[templates]]
@@ -55,7 +55,7 @@ content_hash = "c83b52d5f483fdec494028b932facf98018500ce757718cc2e3703328688f5ad
 once_applied = true
 
 [files.".github/workflows/kata-apply.yml"]
-content_hash = "7000353151b01b5d14cb8f56e314b1a25b020e22bdf5842dcaf5686efb59facb"
+content_hash = "bdb83929c3c6a898dcdcfb3d6fa96e6477e4bef47b2c37db34e8a991a3979db2"
 
 [files.".gitignore"]
 content_hash = "99ce77ba843c5bee84182b768f18a501f6e76eef3731eb0e899997b33b7c8468"
