@@ -16,7 +16,7 @@
     "@dagrejs/dagre": "^3.1.4",
     "@hookform/resolvers": "^5.9.2",
     "@xyflow/react": "^12.12.1",
-    "date-fns": "^4.1.0",
+    "date-fns": "^4.4.0",
     "firebase": "^12.13.0",
     "html-to-image": "^1.11.13",
     "jspdf": "^4.2.1",
