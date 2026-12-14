@@ -30,7 +30,7 @@ export function SearchDialog({ persons, onPick, onClose }: Props) {
 
   return (
     <div
-      className="absolute inset-0 z-40 flex items-stretch justify-center bg-ink/30 backdrop-blur-sm animate-fade-in sm:items-start sm:p-4 sm:pt-20"
+      className="absolute inset-0 z-40 flex items-stretch justify-center bg-ink/30 backdrop-blur-xs animate-fade-in sm:items-start sm:p-4 sm:pt-20"
       onClick={onClose}
     >
       <div
@@ -38,7 +38,7 @@ export function SearchDialog({ persons, onPick, onClose }: Props) {
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center gap-3 border-b border-ink-line bg-washi-warm/50 px-4 py-3">
-          <span className="seal h-7 w-7 rounded-sm font-mincho text-xs">索</span>
+          <span className="seal h-7 w-7 rounded-xs font-mincho text-xs">索</span>
           <h2 className="flex-1 font-mincho text-sm font-semibold tracking-wider text-ink">
             人物を検索
           </h2>
@@ -92,7 +92,7 @@ export function SearchDialog({ persons, onPick, onClose }: Props) {
                       onPick(p.id);
                       onClose();
                     }}
-                    className="flex w-full items-center justify-between gap-2 rounded-sm px-3 py-2 text-left text-sm transition hover:bg-washi-warm"
+                    className="flex w-full items-center justify-between gap-2 rounded-xs px-3 py-2 text-left text-sm transition hover:bg-washi-warm"
                   >
                     <span className="truncate font-mincho text-ink">
                       {p.lastName} {p.firstName}

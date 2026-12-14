@@ -238,20 +238,20 @@ function ImportSelection({
                           </span>
                         )}
                         {status?.kind === "synced" && (
-                          <span className="flex-none rounded-sm bg-washi-deep/60 px-1.5 py-0.5 text-[10px] tracking-wider2 text-ink-mute">
+                          <span className="flex-none rounded-xs bg-washi-deep/60 px-1.5 py-0.5 text-[10px] tracking-wider2 text-ink-mute">
                             同期済
                           </span>
                         )}
                         {status?.kind === "drifted" && (
                           <span
-                            className="flex-none rounded-sm bg-gold-soft/60 px-1.5 py-0.5 text-[10px] tracking-wider2 text-gold-deep"
+                            className="flex-none rounded-xs bg-gold-soft/60 px-1.5 py-0.5 text-[10px] tracking-wider2 text-gold-deep"
                             title={`差分: ${status.diffs.join(", ")}`}
                           >
                             差分 {status.diffs.length}
                           </span>
                         )}
                         {status?.kind === "new" && (
-                          <span className="flex-none rounded-sm bg-shu-soft/60 px-1.5 py-0.5 text-[10px] tracking-wider2 text-shu-deep">
+                          <span className="flex-none rounded-xs bg-shu-soft/60 px-1.5 py-0.5 text-[10px] tracking-wider2 text-shu-deep">
                             新規
                           </span>
                         )}
@@ -307,11 +307,11 @@ export function TreeImportDialog({ destTree, trees, onClose }: Props) {
   const [busy, setBusy] = useState(false);
 
   return (
-    <div className="absolute inset-0 z-40 flex items-stretch justify-stretch bg-ink/30 backdrop-blur-sm animate-fade-in sm:items-center sm:justify-center sm:p-4">
+    <div className="absolute inset-0 z-40 flex items-stretch justify-stretch bg-ink/30 backdrop-blur-xs animate-fade-in sm:items-center sm:justify-center sm:p-4">
       <div className="flex h-full w-full animate-fade-in-up flex-col overflow-hidden border border-ink-line bg-paper sm:h-auto sm:max-h-full sm:max-w-xl sm:rounded-xl sm:shadow-paper-lg">
         <div className="flex items-center justify-between border-b border-ink-line bg-washi-warm/50 px-5 py-4">
           <div className="flex items-center gap-3">
-            <span className="seal h-7 w-7 rounded-sm font-mincho text-xs">
+            <span className="seal h-7 w-7 rounded-xs font-mincho text-xs">
               移
             </span>
             <h2 className="font-mincho text-lg font-semibold tracking-wider text-ink">

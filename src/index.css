@@ -1,8 +1,30 @@
 @import "@xyflow/react/dist/style.css";
 
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss" source(none);
+@source "../index.html";
+@source "./";
+@config "../tailwind.config.js";
+
+/* Keep the v3 preflight defaults that Tailwind v4 changed. */
+@layer base {
+  *,
+  ::before,
+  ::after,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: #e5e7eb;
+  }
+
+  input::placeholder,
+  textarea::placeholder {
+    color: #9ca3af;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+}
 
 html,
 body,
@@ -51,7 +73,7 @@ body::before {
   .input {
     /* Use 16px on mobile so iOS Safari doesn't autozoom on focus, then
        drop back to 14px on desktop where the smaller size reads better. */
-    @apply w-full rounded-md border border-ink-line bg-white/85 px-3 py-2 text-base text-ink outline-none transition placeholder:text-ink-faint sm:text-sm;
+    @apply w-full rounded-md border border-ink-line bg-white/85 px-3 py-2 text-base text-ink outline-hidden transition placeholder:text-ink-faint sm:text-sm;
   }
   .input:focus {
     @apply border-ink/70 bg-white;

@@ -18,9 +18,9 @@ export function AdminPage() {
 
   return (
     <div className="flex min-h-full flex-col bg-washi pb-16">
-      <header className="z-10 flex h-14 flex-none items-center gap-3 border-b border-ink-line bg-paper/95 px-3 backdrop-blur-sm sm:px-5">
+      <header className="z-10 flex h-14 flex-none items-center gap-3 border-b border-ink-line bg-paper/95 px-3 backdrop-blur-xs sm:px-5">
         <div className="flex items-center gap-2.5">
-          <span className="seal h-7 w-7 rounded-sm text-xs font-semibold">管</span>
+          <span className="seal h-7 w-7 rounded-xs text-xs font-semibold">管</span>
           <span className="font-mincho text-xl font-semibold tracking-wider text-ink">
             管理画面
           </span>
@@ -196,7 +196,7 @@ function EmailListCard(props: {
   return (
     <section className="rounded-lg border border-ink-line bg-paper p-5 shadow-paper">
       <div className="mb-2 flex items-center gap-2">
-        <span className="seal h-6 w-6 rounded-sm text-[11px]">
+        <span className="seal h-6 w-6 rounded-xs text-[11px]">
           {props.badge}
         </span>
         <h2 className="font-mincho text-lg font-semibold tracking-wider text-ink">
@@ -256,12 +256,12 @@ function EmailListCard(props: {
                     {email}
                   </span>
                   {isMe && (
-                    <span className="rounded-sm bg-ink/10 px-1.5 py-0.5 text-[10px] tracking-wider2 text-ink-soft">
+                    <span className="rounded-xs bg-ink/10 px-1.5 py-0.5 text-[10px] tracking-wider2 text-ink-soft">
                       自分
                     </span>
                   )}
                   {isHighlighted && (
-                    <span className="rounded-sm bg-shu/10 px-1.5 py-0.5 text-[10px] tracking-wider2 text-shu-deep">
+                    <span className="rounded-xs bg-shu/10 px-1.5 py-0.5 text-[10px] tracking-wider2 text-shu-deep">
                       管理者
                     </span>
                   )}
@@ -437,7 +437,7 @@ function TreesCard(props: {
                     <span className="truncate font-mincho text-base font-semibold text-ink">
                       {t.name}
                     </span>
-                    <span className="rounded-sm bg-ink/5 px-1.5 py-0.5 font-mono text-[10px] text-ink-mute">
+                    <span className="rounded-xs bg-ink/5 px-1.5 py-0.5 font-mono text-[10px] text-ink-mute">
                       {t.id.slice(0, 10)}…
                     </span>
                   </div>

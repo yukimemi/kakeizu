@@ -75,10 +75,10 @@ export function Toolbar({
   }, [open]);
 
   return (
-    <header className="z-10 flex h-14 flex-none items-center gap-3 border-b border-ink-line bg-paper/95 px-3 backdrop-blur-sm sm:px-5">
+    <header className="z-10 flex h-14 flex-none items-center gap-3 border-b border-ink-line bg-paper/95 px-3 backdrop-blur-xs sm:px-5">
       {/* Brand mark */}
       <div className="flex items-center gap-2.5">
-        <span className="seal h-7 w-7 rounded-sm text-xs font-semibold">家</span>
+        <span className="seal h-7 w-7 rounded-xs text-xs font-semibold">家</span>
         <span className="hidden font-mincho text-xl font-semibold tracking-wider text-ink sm:inline">
           家系図
         </span>
@@ -241,7 +241,7 @@ export function Toolbar({
                   >
                     <span
                       aria-hidden
-                      className={`flex h-3.5 w-3.5 flex-none items-center justify-center rounded-sm border ${
+                      className={`flex h-3.5 w-3.5 flex-none items-center justify-center rounded-xs border ${
                         showAge
                           ? "border-shu bg-shu text-paper"
                           : "border-ink-line bg-paper text-transparent"
@@ -414,7 +414,7 @@ export function Toolbar({
           <span className="hidden sm:inline">
             {new Date().getMonth() + 1}月の誕生日
           </span>
-          <span className="rounded-sm bg-shu px-1 py-0.5 text-[10px] font-semibold text-paper">
+          <span className="rounded-xs bg-shu px-1 py-0.5 text-[10px] font-semibold text-paper">
             {birthdayCount}
           </span>
         </button>

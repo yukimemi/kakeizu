@@ -59,11 +59,11 @@ export function AuditHistoryDialog({
   };
 
   return (
-    <div className="absolute inset-0 z-40 flex items-stretch justify-stretch bg-ink/30 backdrop-blur-sm animate-fade-in sm:items-center sm:justify-center sm:p-4">
+    <div className="absolute inset-0 z-40 flex items-stretch justify-stretch bg-ink/30 backdrop-blur-xs animate-fade-in sm:items-center sm:justify-center sm:p-4">
       <div className="flex h-full w-full animate-fade-in-up flex-col overflow-hidden border border-ink-line bg-paper sm:h-auto sm:max-h-full sm:max-w-2xl sm:rounded-xl sm:shadow-paper-lg">
         <div className="flex items-center justify-between border-b border-ink-line bg-washi-warm/50 px-5 py-4">
           <div className="flex items-center gap-3">
-            <span className="seal h-7 w-7 rounded-sm font-mincho text-xs">
+            <span className="seal h-7 w-7 rounded-xs font-mincho text-xs">
               暦
             </span>
             <h2 className="font-mincho text-lg font-semibold tracking-wider text-ink">
@@ -171,7 +171,7 @@ function EventRow({
     <li className="rounded-md border border-ink-line/60 bg-paper px-3 py-2.5 transition hover:border-ink-line">
       <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
         <span
-          className={`flex-none rounded-sm px-1.5 py-0.5 text-[10px] tracking-wider2 ${badge.bg} ${badge.fg}`}
+          className={`flex-none rounded-xs px-1.5 py-0.5 text-[10px] tracking-wider2 ${badge.bg} ${badge.fg}`}
         >
           {badge.label}
         </span>

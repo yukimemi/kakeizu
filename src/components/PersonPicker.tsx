@@ -85,7 +85,7 @@ export function PersonPicker({
                       setQ("");
                       setOpen(false);
                     }}
-                    className="flex w-full items-center justify-between gap-2 rounded-sm px-3 py-2 text-left text-sm transition hover:bg-washi-warm"
+                    className="flex w-full items-center justify-between gap-2 rounded-xs px-3 py-2 text-left text-sm transition hover:bg-washi-warm"
                   >
                     <span className="truncate font-mincho text-ink">
                       {p.lastName} {p.firstName}

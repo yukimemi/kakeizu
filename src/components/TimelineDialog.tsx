@@ -14,7 +14,7 @@ export function TimelineDialog({ persons, onPick, onClose }: Props) {
 
   return (
     <div
-      className="absolute inset-0 z-40 flex items-stretch justify-center bg-ink/30 backdrop-blur-sm animate-fade-in sm:items-start sm:p-4 sm:pt-16"
+      className="absolute inset-0 z-40 flex items-stretch justify-center bg-ink/30 backdrop-blur-xs animate-fade-in sm:items-start sm:p-4 sm:pt-16"
       onClick={onClose}
     >
       <div
@@ -22,7 +22,7 @@ export function TimelineDialog({ persons, onPick, onClose }: Props) {
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center gap-3 border-b border-ink-line bg-washi-warm/50 px-5 py-4">
-          <span className="seal h-7 w-7 rounded-sm font-mincho text-xs">暦</span>
+          <span className="seal h-7 w-7 rounded-xs font-mincho text-xs">暦</span>
           <h2 className="flex-1 font-mincho text-lg font-semibold tracking-wider text-ink">
             年表
             <span className="ml-2 text-[11px] font-normal text-ink-faint">
@@ -99,7 +99,7 @@ export function TimelineDialog({ persons, onPick, onClose }: Props) {
                           {md}
                         </span>
                         <span
-                          className={`flex-none rounded-sm px-1.5 py-0.5 text-[10px] tracking-wider2 ${
+                          className={`flex-none rounded-xs px-1.5 py-0.5 text-[10px] tracking-wider2 ${
                             e.kind === "birth"
                               ? "bg-emerald-50 text-emerald-700"
                               : "bg-shu-soft/40 text-shu-deep"

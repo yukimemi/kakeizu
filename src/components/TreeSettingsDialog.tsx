@@ -114,11 +114,11 @@ export function TreeSettingsDialog({ tree, uid, myEmail, onClose }: Props) {
   };
 
   return (
-    <div className="absolute inset-0 z-40 flex items-stretch justify-stretch bg-ink/30 backdrop-blur-sm animate-fade-in sm:items-center sm:justify-center sm:p-4">
+    <div className="absolute inset-0 z-40 flex items-stretch justify-stretch bg-ink/30 backdrop-blur-xs animate-fade-in sm:items-center sm:justify-center sm:p-4">
       <div className="flex h-full w-full animate-fade-in-up flex-col overflow-hidden border border-ink-line bg-paper sm:h-auto sm:max-h-full sm:max-w-lg sm:rounded-xl sm:shadow-paper-lg">
         <div className="flex items-center justify-between border-b border-ink-line bg-washi-warm/50 px-5 py-4">
           <div className="flex items-center gap-3">
-            <span className="seal h-7 w-7 rounded-sm font-mincho text-xs">
+            <span className="seal h-7 w-7 rounded-xs font-mincho text-xs">
               設
             </span>
             <h2 className="font-mincho text-lg font-semibold tracking-wider text-ink">
@@ -206,7 +206,7 @@ export function TreeSettingsDialog({ tree, uid, myEmail, onClose }: Props) {
                           {label.primary}
                         </span>
                         {isMe && (
-                          <span className="flex-none rounded-sm bg-shu-soft/40 px-1.5 py-0.5 text-[10px] tracking-wider2 text-shu-deep">
+                          <span className="flex-none rounded-xs bg-shu-soft/40 px-1.5 py-0.5 text-[10px] tracking-wider2 text-shu-deep">
                             あなた
                           </span>
                         )}
@@ -231,7 +231,7 @@ export function TreeSettingsDialog({ tree, uid, myEmail, onClose }: Props) {
                           <option value="owner">オーナー</option>
                         </select>
                       ) : (
-                        <span className="rounded-sm bg-washi-deep/50 px-1.5 py-0.5 text-[10px] tracking-wider2 text-ink-soft">
+                        <span className="rounded-xs bg-washi-deep/50 px-1.5 py-0.5 text-[10px] tracking-wider2 text-ink-soft">
                           {roleLabel}
                         </span>
                       )}
@@ -273,7 +273,7 @@ export function TreeSettingsDialog({ tree, uid, myEmail, onClose }: Props) {
                         <span className="flex-1 truncate text-ink-soft">
                           {email}
                         </span>
-                        <span className="rounded-sm bg-washi-deep/50 px-1.5 py-0.5 text-[10px] tracking-wider2 text-ink-soft">
+                        <span className="rounded-xs bg-washi-deep/50 px-1.5 py-0.5 text-[10px] tracking-wider2 text-ink-soft">
                           {roleLabel}
                         </span>
                         {isOwner && (
