@@ -215,19 +215,19 @@ function AdminTreeViewInner() {
 
   return (
     <div className="relative flex h-screen h-svh flex-col overflow-hidden">
-      <header className="z-10 flex h-14 flex-none items-center gap-3 border-b border-ink-line bg-paper/95 px-3 backdrop-blur-sm sm:px-5">
+      <header className="z-10 flex h-14 flex-none items-center gap-3 border-b border-ink-line bg-paper/95 px-3 backdrop-blur-xs sm:px-5">
         <Link to="/admin" className="btn-line !py-1.5 text-xs sm:text-sm">
           ← 管理画面
         </Link>
         <div className="h-6 w-px bg-ink-line" />
         <div className="flex min-w-0 items-center gap-2.5">
-          <span className="seal h-7 w-7 rounded-sm text-xs font-semibold">
+          <span className="seal h-7 w-7 rounded-xs text-xs font-semibold">
             閲
           </span>
           <span className="truncate font-mincho text-lg font-semibold tracking-wider text-ink">
             {tree?.name ?? "(読み込み中…)"}
           </span>
-          <span className="rounded-sm bg-ink/5 px-1.5 py-0.5 font-mono text-[10px] text-ink-mute">
+          <span className="rounded-xs bg-ink/5 px-1.5 py-0.5 font-mono text-[10px] text-ink-mute">
             read-only
           </span>
         </div>

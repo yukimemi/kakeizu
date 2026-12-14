@@ -515,7 +515,7 @@ export function PersonForm({
                 <input
                   {...register(`socials.${def.id}` as const)}
                   placeholder={def.placeholder}
-                  className="min-w-0 flex-1 bg-transparent text-sm outline-none placeholder:text-ink-faint"
+                  className="min-w-0 flex-1 bg-transparent text-sm outline-hidden placeholder:text-ink-faint"
                 />
                 {url && !readOnly && (
                   <a
@@ -763,7 +763,7 @@ function PhotoEditor({
         <button
           type="button"
           onClick={() => onChange(DEFAULT_TRANSFORM)}
-          className="rounded border border-slate-300 px-2 py-0.5 text-xs text-slate-600 hover:bg-slate-50"
+          className="rounded-sm border border-slate-300 px-2 py-0.5 text-xs text-slate-600 hover:bg-slate-50"
           title="位置とズームをリセット"
         >
           ⟳

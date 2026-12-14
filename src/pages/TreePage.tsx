@@ -742,8 +742,8 @@ function TreePageInner() {
 function EmptyOverlay({ onAdd }: { onAdd: () => void }) {
   return (
     <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
-      <div className="pointer-events-auto w-[360px] max-w-[90vw] animate-fade-in-up rounded-lg border border-ink-line bg-paper/95 p-8 text-center shadow-paper-lg backdrop-blur-sm">
-        <span className="seal mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-sm font-mincho text-xl">
+      <div className="pointer-events-auto w-[360px] max-w-[90vw] animate-fade-in-up rounded-lg border border-ink-line bg-paper/95 p-8 text-center shadow-paper-lg backdrop-blur-xs">
+        <span className="seal mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-xs font-mincho text-xl">
           始
         </span>
         <h2 className="mb-2 font-mincho text-2xl font-semibold tracking-wider text-ink">

@@ -119,7 +119,7 @@ export function PersonDetailPanel({
           <div className="text-[10px] uppercase tracking-widest2 text-ink-faint">
             人物
             {selfPersonId === person.id && (
-              <span className="ml-2 rounded-sm bg-shu-soft/60 px-1.5 py-0.5 text-[10px] tracking-wider2 text-shu-deep">
+              <span className="ml-2 rounded-xs bg-shu-soft/60 px-1.5 py-0.5 text-[10px] tracking-wider2 text-shu-deep">
                 あなた
               </span>
             )}

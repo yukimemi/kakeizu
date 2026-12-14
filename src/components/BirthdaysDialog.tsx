@@ -18,7 +18,7 @@ export function BirthdaysDialog({ persons, onPick, onClose }: Props) {
 
   return (
     <div
-      className="absolute inset-0 z-40 flex items-stretch justify-center bg-ink/30 backdrop-blur-sm animate-fade-in sm:items-start sm:p-4 sm:pt-20"
+      className="absolute inset-0 z-40 flex items-stretch justify-center bg-ink/30 backdrop-blur-xs animate-fade-in sm:items-start sm:p-4 sm:pt-20"
       onClick={onClose}
     >
       <div
@@ -26,7 +26,7 @@ export function BirthdaysDialog({ persons, onPick, onClose }: Props) {
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center gap-3 border-b border-ink-line bg-washi-warm/50 px-4 py-3">
-          <span className="seal h-7 w-7 rounded-sm font-mincho text-xs">祝</span>
+          <span className="seal h-7 w-7 rounded-xs font-mincho text-xs">祝</span>
           <h2 className="flex-1 font-mincho text-sm font-semibold tracking-wider text-ink">
             {month}月の誕生日
             <span className="ml-2 text-[11px] font-normal text-ink-faint">
@@ -111,7 +111,7 @@ export function BirthdaysDialog({ persons, onPick, onClose }: Props) {
                         )}
                       </div>
                       {isToday && (
-                        <span className="flex-none rounded-sm bg-shu-soft/60 px-1.5 py-0.5 text-[10px] tracking-wider2 text-shu-deep">
+                        <span className="flex-none rounded-xs bg-shu-soft/60 px-1.5 py-0.5 text-[10px] tracking-wider2 text-shu-deep">
                           本日
                         </span>
                       )}

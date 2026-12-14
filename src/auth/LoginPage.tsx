@@ -43,7 +43,7 @@ export function LoginPage() {
         {/* Vertical accent column on the left */}
         <div className="flex">
           <div className="flex w-12 flex-col items-center pt-8">
-            <span className="seal h-10 w-10 rounded-sm text-base">家</span>
+            <span className="seal h-10 w-10 rounded-xs text-base">家</span>
             <span className="mt-3 h-32 w-px bg-ink-line" />
           </div>
 
@@ -98,7 +98,7 @@ export function LoginPage() {
           </button>
 
           {error && (
-            <p className="mt-4 rounded border-l-2 border-shu bg-shu-soft/30 px-3 py-2 text-xs text-shu-deep">
+            <p className="mt-4 rounded-sm border-l-2 border-shu bg-shu-soft/30 px-3 py-2 text-xs text-shu-deep">
               {error}
             </p>
           )}
