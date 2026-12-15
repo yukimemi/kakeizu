@@ -14,13 +14,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - uses: pnpm/action-setup@v4
-        with:
-          version: 10
+      # No `version:` here: `packageManager` in package.json is the single
+      # source of truth. Declaring both hard-errors with "Multiple versions
+      # of pnpm specified" as soon as they disagree (same as ci.yml).
+      - uses: pnpm/action-setup@v6
 
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: "24"
           cache: pnpm
 
       - name: Install dependencies
