@@ -6,11 +6,11 @@ import {
   Controls,
   MiniMap,
   useReactFlow,
-  applyNodeChanges,
+  NodeChangeset,
   type Node,
   type Edge,
-  type NodeChange,
   type NodeMouseHandler,
+  type OnNodesChange,
 } from "@xyflow/react";
 import { useAuth } from "../auth/AuthContext";
 import { useTrees, createTree, backfillSelfMemberInfo } from "../data/trees";
@@ -505,12 +505,17 @@ function TreePageInner() {
     autoPositions,
   ]);
 
-  const onNodesChange = useCallback((changes: NodeChange[]) => {
+  const onNodesChange = useCallback<OnNodesChange>((changes) => {
     // Filter out changes for synthetic couple nodes — they're recomputed.
-    const personChanges = changes.filter(
-      (c) => !("id" in c && typeof c.id === "string" && c.id.startsWith("couple:")),
+    const personChanges = new NodeChangeset(
+      changes
+        .toArray()
+        .filter(
+          (c) =>
+            !("id" in c && typeof c.id === "string" && c.id.startsWith("couple:")),
+        ),
     );
-    setNodes((nds) => applyNodeChanges(personChanges, nds));
+    setNodes((nds) => personChanges.applyTo(nds));
   }, []);
 
   const onNodeClick = useCallback<NodeMouseHandler>((_, node) => {
