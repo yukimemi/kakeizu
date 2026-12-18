@@ -73,8 +73,8 @@ importers:
         specifier: ^0.5.8
         version: 0.5.8(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))
       firebase-tools:
-        specifier: ^15.39.0
-        version: 15.39.0(@types/node@24.19.5)(supports-color@7.2.0)
+        specifier: ^15.40.0
+        version: 15.40.0(@types/node@24.19.5)(supports-color@7.2.0)
       globals:
         specifier: ^17.15.0
         version: 17.15.0
@@ -3023,8 +3023,8 @@ packages:
     resolution: {integrity: sha512-78/PXT1wlLLDgTzDs7sjq9hzz0vXD+zn+7wypEe4fXQxCmdmqfGsEPQxmiCSQI3ajFV91bVSsvNtrJRiW6nGng==}
     engines: {node: '>=10'}
 
-  firebase-tools@15.39.0:
-    resolution: {integrity: sha512-1bCRGT/oAt/NI3ltPJaTFe0PjEx/ZvE54Icac9f2IO4n8rD6bfwaIeHfgpC3xOTIcrJignNaBogjo9WQE0czzA==}
+  firebase-tools@15.40.0:
+    resolution: {integrity: sha512-YOHwivt7q15UIkMW219ux1DBaUTXOaK9A7agzJpxhTokiHI+KT0zdhix/4rcDVzAkQq2YRfcA5syURiFGHM4Ew==}
     engines: {node: '>=20.0.0 || >=22.0.0 || >=24.0.0'}
     hasBin: true
 
@@ -8471,7 +8471,7 @@ snapshots:
       locate-path: 6.0.0
       path-exists: 4.0.0
 
-  firebase-tools@15.39.0(@types/node@24.19.5)(supports-color@7.2.0):
+  firebase-tools@15.40.0(@types/node@24.19.5)(supports-color@7.2.0):
     dependencies:
       '@electric-sql/pglite': 0.3.16
       '@electric-sql/pglite-tools': 0.2.21(@electric-sql/pglite@0.3.16)
