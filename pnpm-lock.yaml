@@ -24,8 +24,8 @@ importers:
         specifier: ^12.19.0
         version: 12.19.0
       html-to-image:
-        specifier: ^1.11.13
-        version: 1.11.13
+        specifier: ^2.3.93
+        version: 2.3.105
       jspdf:
         specifier: ^4.2.1
         version: 4.2.1
@@ -3415,8 +3415,8 @@ packages:
   hookified@2.2.0:
     resolution: {integrity: sha512-p/LgFzRN5FeoD3DLS6bkUapeye6E4SI6yJs6KetENd18S+FBthqYq2amJUWpt5z0EQwwHemidjY5OqJGEKm5uA==}
 
-  html-to-image@1.11.13:
-    resolution: {integrity: sha512-cuOPoI7WApyhBElTTb9oqsawRvZ0rHhaHwghRLlTuffoD1B2aDemlCruLeZrUIIdvG7gs9xeELEPm6PhuASqrg==}
+  html-to-image@2.3.105:
+    resolution: {integrity: sha512-GJMbqP0O5gOXaKuEWbcPZgKycn3ePbehv3lbsgAmMTPBI6IWifNf+Xk0EzKFMzDobgsOcOh0NjFk+1VAlhCq0Q==}
 
   html2canvas@1.4.1:
     resolution: {integrity: sha512-fPU6BHNpsyIhr8yyMpTLLxAbkaK8ArIBcmZIRiBLiDhjeqvXolaEmDGmELFuX9I4xDcaKKcJl+TKZLqruBbmWA==}
@@ -9102,7 +9102,7 @@ snapshots:
 
   hookified@2.2.0: {}
 
-  html-to-image@1.11.13: {}
+  html-to-image@2.3.105: {}
 
   html2canvas@1.4.1:
     dependencies:
